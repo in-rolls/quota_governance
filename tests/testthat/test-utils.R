@@ -23,7 +23,7 @@ test_that("the source manifest pins every input", {
     )
     expect_match(sources$pai$files[["data/release/pai_gp.parquet"]], "^[0-9a-f]{64}$")
     expect_match(
-        sources$local_elections_rajasthan$files[["data/fin/elections/raj_15_20.parquet"]],
+        sources$local_elections_rajasthan$files[["data/release/linkage/sarpanch_2015_2020.parquet"]],
         "^[0-9a-f]{64}$"
     )
 })

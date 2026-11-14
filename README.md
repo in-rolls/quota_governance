@@ -83,7 +83,7 @@ indicator browser, are in [`docs/pai_theme8_indicators.csv`](docs/pai_theme8_ind
 
 Both PAI vintages carry LGD Gram Panchayat codes in [PAI release v0.2.0](https://github.com/in-rolls/pai/releases/tag/v0.2.0),
 so each wave joins directly on the reviewed election-to-LGD link. Rajasthan's election
-panel has an LGD code for 4,728 of its 7,882 GPs; the rest use exact normalized names within
+panel has an LGD code for 5,319 of its 8,291 GPs; the rest use exact normalized names within
 manually reviewed crosswalks for reorganized districts and blocks. Fuzzy name proposals
 never enter the primary link; a reviewed fuzzy link could only feed a robustness variant.
 Failed links remain missing and are never coded as zero.
@@ -91,7 +91,7 @@ Failed links remain missing and are never coded as zero.
 | State | Election GPs | PAI 2.0 linked | Link rate | Estimation sample |
 |---|---:|---:|---:|---:|
 | Uttar Pradesh | 49,773 | 38,388 | 77.1% | 38,277 |
-| Rajasthan | 7,882 | 5,722 | 72.6% | 5,421 |
+| Rajasthan | 8,291 | 6,276 | 75.7% | 6,007 |
 | Mumbai (BMC) | 681 ward seats | 681 rated | 100% | 681 |
 
 UP link rates are 76.8% for women-reserved seats and 77.3% for other seats. Rajasthan rates
@@ -107,7 +107,7 @@ reports.
 | State | Outcome | Estimate | 95% CI | Control SDs | Sample |
 |---|---|---:|---:|---:|---:|
 | Uttar Pradesh | PAI 2.0 | 0.07 | [-0.22, 0.36] | 0.004 | 38,277 |
-| Rajasthan | PAI 2.0 | -0.05 | [-0.59, 0.49] | -0.004 | 5,421 |
+| Rajasthan | PAI 2.0 | -0.03 | [-0.54, 0.47] | -0.003 | 6,007 |
 | Mumbai (BMC) | Praja 14-item rating index | 0.05 | [-0.08, 0.18] | 0.067 | 681 |
 
 The UP confidence interval excludes improvements larger than 0.020 control-group standard
@@ -182,7 +182,7 @@ make paper
 [Hugging Face](https://huggingface.co/datasets/soodoku/pai/tree/v0.2.0). The pipeline reads the
 Rajasthan and UP election files from `INDIA_DATA_HOME/{provider}/{ref}/{relative_path}`
 (default `~/data`). Missing files are copied from a matching sibling source or fetched from the pinned GitHub commit; every read verifies SHA256. For example,
-the Rajasthan panel is `local_elections_rajasthan/{ref}/data/fin/elections/raj_15_20.parquet`
+the Rajasthan panel is `local_elections_rajasthan/{ref}/data/release/linkage/sarpanch_2015_2020.parquet`
 within that shared data directory. Every source is verified against its pinned SHA-256.
 `LOCAL_ELECTIONS_DIR` selects another copy of the Mumbai inputs. Expected paths,
 source commits, and hashes are recorded in [`data/manifest.yaml`](data/manifest.yaml).

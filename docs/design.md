@@ -91,6 +91,15 @@ byte-identical at the new commits. The UP release has the same 212,525 rows and
 treatment; it adds `winner_markers_conflict` and blanks the winner of the two
 Sonai (Mainpuri) 2021 rows whose markers disagree. No table changes.
 
+On November 14, 2026 Rajasthan was re-pinned to `854c415c9a4bf3beef393c170419b1bf8f41b189`. The state
+repository now links seats across elections from one reviewed crosswalk per election
+pair, and publishes each sarpanch record's LGD code in
+`data/release/linkage/sarpanch_lgd.parquet`. The 2015 to 2020 panel grows from 7,882
+to 8,291 rows, and rows with an LGD code from 4,728 to 5,319. The PAI 2.0 estimation
+sample grows from 5,421 to 6,007 and its estimate moves from -0.05 to -0.03 points;
+the PAI 1.0 sample grows from 4,222 to 4,807 and its estimate moves from 0.25 to
+0.16 points. Both intervals still include zero.
+
 ## Post-freeze results
 
 The design was frozen in commit `edd8b42cd4997fc0a01e516031cd886f3e66f099` before the first UP outcome-on-treatment regression. `tabs/up_pai_effects.csv` is the numerical source of truth.

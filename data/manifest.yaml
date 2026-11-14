@@ -25,8 +25,9 @@ upstream:
       data/maharashtra/mumbai/praja_ward_ratings_2011_2018.csv: 2f4bbbadd1783e84e57d55bce8a29764f37e89c5e40b0b8522fe0d4bc2cc1032
   local_elections_rajasthan:
     repo: in-rolls/local_elections_rajasthan
-    ref: 8773067fefe9c0ff549d0c9d12688018f19a156a
+    ref: 854c415c9a4bf3beef393c170419b1bf8f41b189
     sibling: ../local_elections_rajasthan
     files:
-      data/fin/elections/raj_15_20.parquet: ed740ffb382967f6886ea4011e94645927a4e4d716ca31238878d6ad8b104a4f
-      data/fin/elections/gp_lgd_crosswalk.parquet: b2a87dd960845f575de246c3e4bc46ce4034f598903d02568324a4d177a6cef6
+      data/release/linkage/sarpanch_2015_2020.parquet: 077552570fefceca90ac8f9356267e2450b30b763be12944dd3fc76366d413ae
+      data/release/linkage/sarpanch_lgd.parquet: 55920c4dc5843f6e8521a00c66482ce2f129c47e60b1f04bdbecb6c8067d0517
+      data/reference/geography/lgd_raj_block_gp.csv: 453fc82c673b31819f061166dda68de1148451f62c693bf2c6dfd871db96c06a

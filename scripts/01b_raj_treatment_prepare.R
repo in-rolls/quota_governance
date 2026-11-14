@@ -11,35 +11,40 @@ source(here("scripts", "00_config.R"))
 source(here("scripts", "00_utils.R"))
 
 message("Reading the Rajasthan reservation panel")
-panel <- read_parquet(resolve_election_file(
-    "local_elections_rajasthan", "data/fin/elections/raj_15_20.parquet"
-)) |>
-    left_join(
-        read_parquet(resolve_election_file(
-            "local_elections_rajasthan", "data/fin/elections/gp_lgd_crosswalk.parquet"
-        )),
-        by = "match_key", relationship = "many-to-one"
-    ) |>
+raj_file <- function(rel) resolve_election_file("local_elections_rajasthan", rel)
+# The panel is keyed by its 2020 name; LGD codes are published per source record.
+codes <- read_parquet(raj_file("data/release/linkage/sarpanch_lgd.parquet")) |>
+    select(source_id_2020 = "source_id", "lgd_gp_code", "lgd_basis")
+directory <- readr::read_csv(
+    raj_file("data/reference/geography/lgd_raj_block_gp.csv"),
+    show_col_types = FALSE
+) |>
+    select(
+        lgd_gp_code = "gp_code", lgd_gp_name = "gp_name", lgd_block_code = "block_code",
+        lgd_block_name = "block_name", lgd_district = "zila_name"
+    )
+panel <- read_parquet(raj_file("data/release/linkage/sarpanch_2015_2020.parquet")) |>
+    left_join(codes, by = "source_id_2020", relationship = "many-to-one") |>
+    left_join(directory, by = "lgd_gp_code", relationship = "many-to-one") |>
     transmute(
         election_gp_key = .data$match_key_2020,
         raw_district_2020 = .data$district_std_2020,
         raw_block_2020 = .data$samiti_std_2020,
         raw_gp_name_2020 = .data$gp_std_2020,
-        raw_women_reserved_2015 = .data$female_reserved_2015,
-        raw_women_reserved_2020 = .data$female_reserved_2020,
-        raw_caste_reservation_2020 = .data$caste_category_2020,
+        raw_women_reserved_2015 = .data$reserved_woman_2015,
+        raw_women_reserved_2020 = .data$reserved_woman_2020,
+        raw_caste_reservation_2020 = .data$reserved_caste_2020,
         raw_lgd_gp_code = as.character(.data$lgd_gp_code),
         raw_lgd_gp_name = .data$lgd_gp_name,
         raw_lgd_block_code = as.character(.data$lgd_block_code),
         raw_lgd_block_name = .data$lgd_block_name,
         raw_lgd_district = .data$lgd_district,
-        raw_lgd_match_type = .data$match_type,
-        raw_lgd_match_distance = .data$match_distance,
-        an_women_reserved = as.integer(.data$female_reserved_2020),
+        raw_lgd_basis = .data$lgd_basis,
+        an_women_reserved = as.integer(.data$reserved_woman_2020),
         assignment_stratum = paste(
             .data$district_std_2020,
             .data$samiti_std_2020,
-            .data$caste_category_2020,
+            .data$reserved_caste_2020,
             sep = "__"
         ),
         election_district_std = normalize_name(.data$district_std_2020),
@@ -64,7 +69,7 @@ profile <- panel |>
         assignment_strata = n_distinct(.data$assignment_stratum)
     )
 
-if (profile$rows != 7882L || profile$unique_lgd_gp_codes != 4728L) {
+if (profile$rows != 8291L || profile$unique_lgd_gp_codes != 5319L) {
     stop("Rajasthan panel counts differ from the profiled source", call. = FALSE)
 }
 

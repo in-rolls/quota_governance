@@ -25,7 +25,7 @@ review_queue <- read_csv(
     show_col_types = FALSE
 )
 
-stopifnot(nrow(panel) == 7882L)
+stopifnot(nrow(panel) == 8291L)
 stopifnot(nrow(joined) == 2L * nrow(panel))
 stopifnot(setequal(unique(joined$pai_year), c(PAI_YEAR_REPLICATION, PAI_YEAR_PRIMARY)))
 stopifnot(all(joined$theme_slug == PAI_T8_SLUG))

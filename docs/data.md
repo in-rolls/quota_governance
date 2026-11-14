@@ -4,14 +4,14 @@ One row in each analysis-ready file is one election GP observed against one PAI 
 
 | name | source file | type | unit | universe | values | missing codes | missing kind | transformation | provenance |
 |---|---|---|---|---|---|---|---|---|---|
-| `election_gp_key` | `local_elections_rajasthan/data/fin/elections/raj_15_20.parquet` | character | election GP | all 2015 to 2020 linked election-panel rows | normalized district, block, GP composite | none observed | none | renamed from `match_key_2020` | `local_elections_rajasthan` |
+| `election_gp_key` | `local_elections_rajasthan/data/release/linkage/sarpanch_2015_2020.parquet` | character | election GP | all 2015 to 2020 linked election-panel rows | normalized district, block, GP composite | none observed | none | renamed from `match_key_2020` | `local_elections_rajasthan` |
 | `raw_district_2020` | same | character | election GP | all panel rows | Rajasthan 2020 district name | none observed | none | none | `district_std_2020` |
 | `raw_block_2020` | same | character | election GP | all panel rows | Panchayat Samiti name | none observed | none | none | `samiti_std_2020` |
 | `raw_gp_name_2020` | same | character | election GP | all panel rows | election GP name | none observed | none | none | `gp_std_2020` |
 | `raw_women_reserved_2015` | same | integer | election GP | all panel rows | 0, 1 | none observed | none | none | `female_reserved_2015` |
 | `raw_women_reserved_2020` | same | integer | election GP | all panel rows | 0, 1 | none observed | none | none | `female_reserved_2020` |
 | `raw_caste_reservation_2020` | same | character | election GP | all panel rows | GEN, OBC, SC, ST | none observed | none | none | `caste_category_2020` |
-| `raw_lgd_gp_code` | `local_elections_rajasthan/data/fin/elections/gp_lgd_crosswalk.parquet`, joined by `match_key` | character | election GP | panel rows linked to an LGD GP | LGD identifier | blank or source `NA` | linkage missingness | coerced to character | `lgd_gp_code` |
+| `raw_lgd_gp_code` | `local_elections_rajasthan/data/release/linkage/sarpanch_lgd.parquet`, joined by the 2020 `source_id` | character | election GP | panel rows linked to an LGD GP | LGD identifier | blank or source `NA` | linkage missingness | coerced to character | `lgd_gp_code` |
 | `raw_lgd_gp_name` | same | character | election GP | panel rows linked to an LGD GP | official GP name | source `NA` | linkage missingness | none | `lgd_gp_name` |
 | `raw_lgd_block_code` | same | character | election GP | panel rows linked to an LGD block | LGD identifier | source `NA` | linkage missingness | coerced to character | `lgd_block_code` |
 | `raw_lgd_block_name` | same | character | election GP | panel rows linked to an LGD block | official block name | source `NA` | linkage missingness | none | `lgd_block_name` |
@@ -85,13 +85,13 @@ row is written to an audit file, and a failed link is missing, never zero.
 
 ### Rajasthan PAI 1.0
 
-The left table is the 7,882-row Rajasthan election panel, keyed uniquely by
+The left table is the 8,291-row Rajasthan election panel, keyed uniquely by
 `election_gp_key`. PAI Theme 8 is unique by `gp_code`. The many-to-one direct LGD-code
-join must preserve all 7,882 election rows; missing LGD codes remain unmatched.
+join must preserve all 8,291 election rows; missing LGD codes remain unmatched.
 
 ### Rajasthan PAI 2.0 geography
 
-Panel rows with an LGD GP code join PAI 2.0 directly on that code (4,704 of 7,882). For the
+Panel rows with an LGD GP code join PAI 2.0 directly on that code (5,292 of 8,291). For the
 rest, the pipeline first joins normalized district-block groups exactly. Nonexact groups require
 an approved row in `pai2_group_overrides.csv`. The active list contains 77 source groups
 affected by spelling or Rajasthan's district reorganization. Review excluded treatment and
