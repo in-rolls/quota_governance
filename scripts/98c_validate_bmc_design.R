@@ -15,9 +15,7 @@ stopifnot(!anyDuplicated(frame[c("council", "ward_no", "survey_year")]))
 stopifnot(setequal(unique(frame$council), BMC_COUNCILS))
 
 # The statutory women's share: one third of 227 for the 2007 council, one half
-# after. The 2012 source sheet lists one seat more than the statute (ward 172,
-# which the deposit and the sitting male councillor say was open); it is kept
-# as printed and dropped in a prespecified robustness row.
+# after (76 in 2007, 114 in 2012 and 2017; ward 172 was reconciled upstream).
 per_council <- frame |>
     filter(.data$survey_year %in% BMC_PRIMARY_WAVES) |>
     group_by(.data$council) |>
@@ -26,8 +24,8 @@ per_council <- frame |>
         disagree = sum(.data$an_women_reserved != .data$deposit_women_reserved),
         .groups = "drop"
     )
-stopifnot(all(abs(per_council$women - BMC_WOMEN_SEATS[as.character(per_council$council)]) <= 1L))
-stopifnot(all(per_council$disagree <= 1L))
+stopifnot(all(per_council$women == BMC_WOMEN_SEATS[as.character(per_council$council)]))
+stopifnot(all(per_council$disagree == 0L))
 
 # Treatment is the seat's reservation, never the councillor's sex: women hold
 # some open seats in every council.
@@ -35,10 +33,9 @@ open_women <- frame |>
     filter(.data$an_women_reserved == 0L, .data$councillor_woman == 1L) |>
     distinct(.data$council)
 stopifnot(nrow(open_women) == 3L)
-# Every reserved seat the deposit also calls reserved is held by a woman, up to
-# the deposit's own coding of the councillor's sex (blank names are coded 0;
-# two 2017 councillors with women's names are coded 0). The one seat both
-# sources call reserved and the deposit fills with a man is ward 172 in 2012.
+# Every reserved seat agrees with the deposit and is held by a woman, up to
+# the deposit's own coding of the councillor's sex (two 2017 councillors with
+# women's names are coded 0).
 men_in_reserved <- frame |>
     filter(
         .data$an_women_reserved == 1L,
@@ -46,8 +43,8 @@ men_in_reserved <- frame |>
         !is.na(.data$councillor)
     ) |>
     distinct(.data$council, .data$ward_no, .data$deposit_women_reserved)
-stopifnot(sum(men_in_reserved$deposit_women_reserved == 0L) == 1L)
-stopifnot(nrow(men_in_reserved) <= 3L)
+stopifnot(sum(men_in_reserved$deposit_women_reserved == 0L) == 0L)
+stopifnot(nrow(men_in_reserved) <= 2L)
 
 # The 2018 satisfaction item is inverted and must be blank in the analysis copy.
 in_2018 <- frame |> filter(.data$survey_year == "2018")

@@ -22,7 +22,7 @@ read_pinned <- function(rel) {
 message("Reading the seat reservation for each council")
 # The 2007 council has only a women's flag (from the deposit's 2011 wave); the
 # 2012 and 2017 councils carry the full category from the schema slices.
-seats_2007 <- read_pinned("data/maharashtra/mumbai/bmc_seats_2007.csv") |>
+seats_2007 <- read_pinned("data/maharashtra/release/mumbai/bmc_seats_2007.csv") |>
     transmute(
         council = 2007L,
         ward_no = .data$ward_no,
@@ -32,8 +32,8 @@ seats_2007 <- read_pinned("data/maharashtra/mumbai/bmc_seats_2007.csv") |>
         reservation_source = .data$reservation_source_path
     )
 seats_later <- bind_rows(
-    read_pinned("data/maharashtra/ulb_ward_2012.csv"),
-    read_pinned("data/maharashtra/ulb_ward_2017.csv")
+    read_pinned("data/maharashtra/release/ulb_ward_2012.csv"),
+    read_pinned("data/maharashtra/release/ulb_ward_2017.csv")
 ) |>
     transmute(
         council = as.integer(.data$year),
@@ -74,7 +74,7 @@ seats <- seats |>
     )
 
 message("Reading the Praja ward-by-wave ratings")
-ratings <- read_pinned("data/maharashtra/mumbai/praja_ward_ratings_2011_2018.csv")
+ratings <- read_pinned("data/maharashtra/release/mumbai/praja_ward_ratings_2011_2018.csv")
 if (nrow(ratings) != 1361L) {
     stop("The pinned Praja ratings table should hold 1,361 ward-waves", call. = FALSE)
 }

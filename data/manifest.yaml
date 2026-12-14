@@ -16,13 +16,13 @@ upstream:
       data/release/gp/gp_head_election_records.parquet: 742c3cb9efda2c84c6bb7f4ce6e2be0dafe5aaab1c1a66b0d02b5a641ff17560
   local_elections:
     repo: in-rolls/local_elections
-    ref: 8c977fbdbbff2cbb18a32767116e014cfb876788
+    ref: 72c2f527aaa1e3b072d7f084684e9c1a6341a5a3
     sibling: ../local_elections
     files:
-      data/maharashtra/ulb_ward_2012.csv: 2a3efe26109358564cc0697d972749b8261add3f39bf8c5f70e4b2db518b4816
-      data/maharashtra/ulb_ward_2017.csv: 41d8271d52e7b51c0880fd6ca2589c37b4574e23889ae0f0b0ed1ad3f2cde1f4
-      data/maharashtra/mumbai/bmc_seats_2007.csv: 50531b3f0a1f599957abb15e8a5dd5919f1ce5b6b7d2a7fc12732ac6936d39ee
-      data/maharashtra/mumbai/praja_ward_ratings_2011_2018.csv: 2f4bbbadd1783e84e57d55bce8a29764f37e89c5e40b0b8522fe0d4bc2cc1032
+      data/maharashtra/release/ulb_ward_2012.csv: adcecd27cd514944de5740e45360f63ef60ce2867bb04c02aed8e6fbfca7899c
+      data/maharashtra/release/ulb_ward_2017.csv: d5355c0785a24f7716991b9259393915d82fe0cf01ec6b3dd8a2401aa950562d
+      data/maharashtra/release/mumbai/bmc_seats_2007.csv: 254322fd2578a57dab06b0163570a436c082ae0e749add0f53898b1c96ac09ce
+      data/maharashtra/release/mumbai/praja_ward_ratings_2011_2018.csv: c01d8989787d771ee54181fab55727fb0663e623e2dfb8820ec5e1585ec732bf
   local_elections_rajasthan:
     repo: in-rolls/local_elections_rajasthan
     ref: 854c415c9a4bf3beef393c170419b1bf8f41b189

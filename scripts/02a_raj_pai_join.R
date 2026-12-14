@@ -13,7 +13,9 @@ library(arrow)
 source(here("scripts", "00_config.R"))
 source(here("scripts", "00_utils.R"))
 
-panel <- read_parquet(here("data", "quota_representation", "quota_representation_gp_raj_2015_2020.parquet"))
+panel <- read_parquet(
+    here("data", "quota_representation", "quota_representation_gp_raj_2015_2020.parquet")
+)
 pai <- read_parquet(here("data", "pai", "pai_gp_raj_2022_2024.parquet")) |>
     filter(.data$theme_slug == PAI_T8_SLUG)
 
