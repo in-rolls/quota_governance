@@ -87,5 +87,6 @@ run_script("03a_raj_pai_effects.R")
 run_script("03b_up_pai_effects.R")
 run_script("03c_pai_comparison.R")
 run_script("03d_bmc_praja_effects.R")
+run_script("04_readme.R")
 
 log_msg("Rajasthan, UP, and Mumbai pipeline completed.")

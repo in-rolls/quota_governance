@@ -14,6 +14,7 @@ lint:
 
 test:
 	Rscript tests/testthat.R
+	Rscript scripts/04_readme.R --check
 	.venv/bin/pytest -q
 
 design:
