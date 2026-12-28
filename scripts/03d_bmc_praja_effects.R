@@ -149,6 +149,13 @@ estimate <- function(data, outcome_name, label, seed) {
 frame <- read_parquet(here("data", "bmc", "quota_governance_bmc_2007_2017.parquet"))
 primary <- frame |> filter(.data$survey_year %in% BMC_PRIMARY_WAVES)
 
+# The 2007 source has no caste categories. Compare the later councils
+# with and without category controls, retaining the 2012 rotation rule.
+later <- primary |> filter(.data$council != 2007L)
+stopifnot(!anyNA(later$raw_caste_reservation))
+by_category <- later |>
+    mutate(assignment_stratum = paste(.data$assignment_stratum, .data$raw_caste_reservation))
+
 results <- bind_rows(
     estimate(
         primary,
@@ -157,25 +164,32 @@ results <- bind_rows(
         RI_SEED_BMC
     ),
     estimate(
-        primary |> filter(.data$survey_year != "2011"),
+        later,
         "an_rating_index18",
         "18-item index, 2012 and 2017",
         RI_SEED_BMC + 1L
     ),
     estimate(
-        primary |> filter(.data$an_women_reserved == .data$deposit_women_reserved),
+        later,
         "an_rating_index14",
-        "14-item index, disputed ward dropped",
+        "14-item index, 2012 and 2017",
         RI_SEED_BMC + 2L
+    ),
+    estimate(
+        by_category,
+        "an_rating_index14",
+        "14-item index, 2012 and 2017 by caste",
+        RI_SEED_BMC + 3L
     )
 )
 
-if (nrow(results) != 3L || any(results$n > nrow(primary))) {
+if (!all(results$n == c(605L, 378L, 378L, 371L)) ||
+        !all(results$informative_strata == c(3L, 2L, 2L, 7L))) {
     stop("BMC result rows violate the analysis contract", call. = FALSE)
 }
 write_csv_receipt(results, here("tabs", "bmc_praja_effects.csv"))
 
-# Exploratory: item by item, and the two activity measures, same specification
+# Exploratory: item by item, and the three activity measures, same specification
 # without randomization inference. Labeled exploratory in the design record.
 item_estimate <- function(data, column, label) {
     analysis <- data |>
@@ -265,9 +279,10 @@ tex <- c(
     paste0(
         "\\parbox{\\linewidth}{\\scriptsize \\emph{Notes:} Mumbai (BMC) wards, one Praja ",
         "survey wave per council (2011, 2016, 2018). The outcome is the mean of the ",
-        "within-wave standardised citizen ratings; differences are in control-group ",
-        "standard deviations from an unweighted regression with lottery-pool fixed ",
-        "effects and HC2 intervals. RI uses fixed treatment counts within pools.}"
+        "within-wave standardized citizen ratings. Differences are in control-group ",
+        "standard deviations with HC2 intervals. Strata condition on council and ",
+        "2012 eligibility. The last row also conditions on caste reservation. ",
+        "RI fixes treatment counts in each modeled stratum as a sensitivity check.}"
     )
 )
 dir.create(here("tabs"), showWarnings = FALSE)
@@ -288,7 +303,7 @@ figure <- results |>
         x = "Reserved-seat difference (control-group SDs)",
         y = NULL,
         title = "Reserved seats and citizen ratings, Mumbai",
-        subtitle = "One wave per council; lottery-pool FE, HC2 95% intervals"
+        subtitle = "One wave per council, HC2 95% intervals"
     ) +
     theme_pub()
 dir.create(here("figs"), showWarnings = FALSE)

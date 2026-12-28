@@ -172,5 +172,5 @@ One row in `data/bmc/quota_governance_bmc_2007_2017.parquet` is one ward observe
 ### Join contract, Mumbai
 
 - Left table: the Praja ward-wave table (1,361 rows). Right table: 681 seat rows, one per council and ward. The join must return every left row exactly once.
-- Treatment counts per council: 76 (2007), 115 (2012, one more than the statute; ward 172 is disputed with the deposit), 114 (2017).
-- The primary sample takes one wave per council (2011, 2016, 2018): 681 rows.
+- Treatment counts per council: 76 (2007), 114 (2012, including the reconciliation of ward 172), 114 (2017).
+- The primary sample takes one wave per council (2011, 2016, 2018): 681 rows. Of these, 605 are in strata with variation in reservation status.

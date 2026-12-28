@@ -112,7 +112,7 @@ The analysis supports a precise null conditional association in the linked infor
 
 Status: run on September 5, 2026, after the frozen-sample results above were known. It is a re-estimation of the unchanged frozen specification on new outcome data, not a blind replication.
 
-The PAI extract pinned at the freeze covered 35,979 of 57,678 UP Gram Panchayats for 2023/24 and carried no LGD codes for PAI 2.0, so PAI 2.0 was linked by exact names and 48.1% of the 2021 winners were linked. PAI release v0.2.0 (`in-rolls/pai` `af7db25`, pinned in `data/manifest.yaml`) scores every UP GP in both vintages, state totals match the Ministry's published counts, and every row carries an LGD code. Both waves now join on the reviewed election-to-LGD code; the exact-name passes remain in the code and add no links.
+The PAI extract pinned at the freeze covered 35,979 of 57,678 UP Gram Panchayats for 2023/24 and carried no LGD codes for PAI 2.0, so PAI 2.0 was linked by exact names and 48.1% of the 2021 winners were linked. PAI release v0.2.0 (`in-rolls/pai` `af7db25`, pinned in `data/manifest.yaml`) contains 57,678 UP GPs in 2023/24 and 23,207 in 2022/23. Every row carries an LGD code. Both waves now join on the reviewed election-to-LGD code; the exact-name passes remain in the code and add no links.
 
 What changed: the outcome file and the join key. What did not: the estimand, treatment coding, strata, sample rule, estimator, interval methods, exact-link restriction, seed, and randomization count.
 
@@ -127,7 +127,7 @@ What changed: the outcome file and the join key. What did not: the estimand, tre
 | Fixed-count randomization p | 0.818 | 0.648 |
 | PAI 1.0 difference, points (HC2 95% CI) | -0.097 (-0.404, 0.210) | -0.051 (-0.345, 0.242) |
 
-The unlinked 11,385 winners are the rows the election release could not link to an LGD GP, not rows missing from PAI. A code link is accepted only when the PAI GP name equals the LGD GP name after normalization. Of the 53,771 UP rows linkable by code across both waves, 3 fail this test (two in Mankapur, Gonda, whose PAI names are swapped relative to LGD, and one in Chahniya, Chandauli); they are dropped as doubtful and listed in `up_pai_code_name_conflicts.csv`. No Rajasthan code link fails it.
+Of 11,385 unlinked UP records in PAI 2.0, 11,376 lack an LGD code, six have codes absent from PAI, and three have conflicting names. A code link is accepted only when the PAI GP name equals the LGD GP name after normalization. Of the 53,771 UP rows linkable by code across both waves, 3 fail this test (two in Mankapur, Gonda, whose PAI names are swapped relative to LGD, and one in Chahniya, Chandauli); they are dropped as doubtful and listed in `up_pai_code_name_conflicts.csv`. No Rajasthan code link fails it.
 
 ## Deviations and implementation notes
 
@@ -183,9 +183,7 @@ not public.
 
 ### Identification and claim
 
-Because the reservation is drawn by lot, the comparison of reserved and open
-wards within the pool the draw was made from is a causal contrast, not a
-conditional association. The pool is the whole council in 2007 and 2017. The
+The original comparison grouped wards by council in 2007 and 2017. The
 2012 draw excluded the 76 wards reserved in 2007 (none of them was reserved
 again), so its pool is the set of wards not reserved in 2007 and the stratum is
 council by prior status. Wards were redrawn before 2017, so no prior status is
@@ -198,8 +196,8 @@ corruption or about the councillor's objective output.
 ### Primary specification
 
 - Unit: one ward in one survey wave, one survey wave per council (2011 for the
-  2007 council, 2016 for 2012, 2018 for 2017), the last non-election year of
-  the term.
+  2007 council, 2016 for 2012, 2018 for 2017), the last public survey available for
+  each term.
 - Treatment: `an_women_reserved`, 1 only when the seat's reservation names a
   woman, from the `local_elections` file, never from the councillor's sex.
 - Outcome: `an_rating_index14`, the mean of the 14 items present in every wave
@@ -216,8 +214,7 @@ corruption or about the councillor's objective output.
   different clusters).
 - Scale: control-group standard deviations of the index.
 - Randomization sensitivity: 4,999 fixed-count permutations within strata,
-  seed 20260903. Because the draw is a lottery, this is a test of the sharp null
-  rather than a sensitivity calculation.
+  seed 20260903. These strata simplify the lottery as described below.
 
 ### Prespecified robustness
 
@@ -239,3 +236,20 @@ general-body attendance, and questions asked in council.
 - Row contract: 1,361 ward-waves; 227 wards per wave except 226 in 2014; 76
   women's seats in the 2007 council, 114 in 2017, and 115 in the 2012 source
   sheet against 114 by statute (ward 172).
+
+### Checks after estimation
+
+[Karekurve-Ramachandra and Lee, note 10](https://www.rochester.edu/college/faculty/alexander_lee/wp-content/uploads/2023/08/gender-performance_CPS-RR.pdf#page=11)
+describe a lottery stratified by caste reservation. The original pooled specification
+omits these categories and the 2007 file lacks them. Treat the pooled comparison
+as descriptive and its fixed-count permutation as a sensitivity check.
+
+For 2012 and 2017, compare the same 14-item index first under the original grouping,
+then within caste categories. Retain the 2012 restriction on prior reservation.
+All seven eligible Scheduled Caste wards in 2012 were reserved for women. They
+contribute no within-category comparison, leaving 371 of 378 seats. The permutation
+tests condition on the observed counts within the modeled groups.
+
+The current release reconciles ward 172 in 2012 with the deposit. Both give 114
+women-reserved seats. Ward 172 was reserved in 2007, placing it outside the 2012
+comparison in any event. The planned exclusion no longer defines a separate estimate.

@@ -11,7 +11,7 @@ PAI_YEAR_REPLICATION <- "2022-2023"
 PAI_T8_SLUG <- "t8_panchayat_with_good_governance"
 
 # Mumbai (BMC): three councils, one Praja survey wave per council in the primary
-# sample, the last non-election year of each term.
+# sample, the last public survey available for each term.
 BMC_COUNCILS <- c(2007L, 2012L, 2017L)
 BMC_PRIMARY_WAVES <- c("2011", "2016", "2018")
 BMC_WOMEN_SEATS <- c("2007" = 76L, "2012" = 114L, "2017" = 114L)

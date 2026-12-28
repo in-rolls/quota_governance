@@ -4,30 +4,30 @@ Do seats reserved for women change how local governments govern? In the linked U
 Pradesh and Rajasthan samples, women-reserved seats are associated with essentially no
 difference in the Panchayat Advancement Index (PAI) Good Governance score, a 0 to 100 index
 of whether the panchayat held its meetings, filed its plan and accounts, and published its
-beneficiary and works lists. The UP estimate
-is 0.07 points, with a 95% confidence interval from -0.22 to 0.36. The Rajasthan estimate
-is -0.05 points, with an interval from -0.59 to 0.49. In Mumbai, where the city council's
-women's seats are drawn by lot, residents rate councillors in reserved wards 0.07
-control-group standard deviations higher on a 14-item index, with an interval from -0.10
-to 0.24 and a randomization p-value of 0.44.
+beneficiary and works lists.
+
+<!-- estimates:start -->
+The UP estimate is 0.07 points, with a 95% confidence interval from -0.22 to 0.36.
+The Rajasthan estimate is -0.03 points, with an interval from -0.54 to 0.47.
+In Mumbai, residents rate councillors in reserved wards 0.053 control-group
+standard deviations higher on a 14-item index, with an interval from -0.117 to 0.223.
+<!-- estimates:end -->
 
 The UP and Rajasthan estimates are conditional associations: the official seat-allocation
 mechanisms have not yet been shown to be random within the reconstructed comparison groups.
-The Mumbai contrast is causal, because the draw is a lottery, but its outcome is what
-residents perceive, not service delivery measured independently. None of these outcomes
+The Mumbai comparison measures residents’ perceptions and depends on how we reconstruct the lottery groups. None of these outcomes
 measures leakage, bribery, or corruption.
 
 ## Research design
 
 The treatment is whether the seat (sarpanch, pradhan, or Mumbai ward councillor) was
-reserved for a woman, not the winner's sex. The analysis compares units within the smallest
-reconstructed reservation-allocation strata, or, for Mumbai, within the lottery pool:
+reserved for a woman, not the winner's sex. The analysis compares units within the following comparison groups.
 
 | State | Reservation cycle | Comparison strata | Status |
 |---|---:|---|---|
 | Uttar Pradesh | 2021 | District, LGD block, and caste-reservation class | Frozen before the outcome regression |
 | Rajasthan | 2020 | Panchayat Samiti and caste-reservation class | Exploratory |
-| Mumbai (BMC) | 2007, 2012, 2017 | The lottery pool: the council, and for 2012 the wards not reserved in 2007 | Specified after one exploratory pass elsewhere |
+| Mumbai (BMC) | 2007, 2012, 2017 | Council, excluding wards reserved in 2007 from the 2012 comparison | Specified after one exploratory pass elsewhere |
 
 The primary estimator is an unweighted regression with assignment-stratum fixed effects
 and HC2 standard errors. Block-clustered CR2 intervals and fixed-count randomization tests
@@ -62,9 +62,7 @@ lists displayed and approved; is there a grievance system, online payment, onlin
 a co-located common service center, GeM procurement, a disaster plan; is the office open.
 The other three are ratios: growth in own-source revenue, and the shares of planned
 activities initiated and completed. So the primary outcome mostly records whether required
-procedures were carried out and documented, and a null means women-reserved panchayats are
-no more or less likely to hold the meetings, file the plan, close the books, publish the
-lists, and grow their own revenue.
+procedures were carried out and documented. Offsetting differences across procedures can leave the index unchanged.
 
 | Version | Fiscal year | Indicators | Ratios | Yes/no checks | Shared with the other version |
 |---|---|---:|---:|---:|---:|
@@ -83,34 +81,43 @@ indicator browser, are in [`docs/pai_theme8_indicators.csv`](docs/pai_theme8_ind
 
 Both PAI vintages carry LGD Gram Panchayat codes in [PAI release v0.2.0](https://github.com/in-rolls/pai/releases/tag/v0.2.0),
 so each wave joins directly on the reviewed election-to-LGD link. Rajasthan's election
-panel has an LGD code for 5,319 of its 8,291 GPs; the rest use exact normalized names within
-manually reviewed crosswalks for reorganized districts and blocks. Fuzzy name proposals
-never enter the primary link; a reviewed fuzzy link could only feed a robustness variant.
+panel has an LGD code for 5,319 of its 8,291 GPs. In PAI 2.0, 5,292 match by code and
+984 more by exact normalized name within district and block groups. The PAI join uses
+no fuzzy GP proposals. The upstream UP election release assigns 22,239 of the 38,388
+linked codes by name similarity and 16,149 by exact normalized name.
 Failed links remain missing and are never coded as zero.
 
 | State | Election GPs | PAI 2.0 linked | Link rate | Estimation sample |
 |---|---:|---:|---:|---:|
 | Uttar Pradesh | 49,773 | 38,388 | 77.1% | 38,277 |
 | Rajasthan | 8,291 | 6,276 | 75.7% | 6,007 |
-| Mumbai (BMC) | 681 ward seats | 681 rated | 100% | 681 |
+| Mumbai (BMC) | 681 ward seats | 681 rated | 100% | 605 |
 
 UP link rates are 76.8% for women-reserved seats and 77.3% for other seats. Rajasthan rates
-are 72.9% and 72.3%, respectively. Similar rates reduce concern about differential linkage,
-but they do not recover unlinked Gram Panchayats. In UP the ceiling is the election release,
-not PAI: 38,397 of the 49,773 winners carry a reviewed LGD code, and PAI 2.0 scores all
-57,678 UP Gram Panchayats, as the
-[official release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256616&lang=1&reg=3)
-reports.
+are 75.6% and 75.7%, respectively. Similar rates do not recover unlinked Gram Panchayats.
+In UP, 11,376 of the 49,773 election records lack a reviewed LGD code. Six more codes
+are absent from PAI 2.0 and three have conflicting names. The 38,388 links cover 66.6%
+of the 57,678 UP Gram Panchayats in PAI 2.0.
+
+Of the 681 Mumbai ward seats, 76 in 2012 had been reserved in 2007. None was
+reserved again in 2012, leaving 605 seats in groups with both types of ward.
 
 ## Key results
 
+<!-- results:start -->
 | State | Outcome | Estimate | 95% CI | Control SDs | Sample |
 |---|---|---:|---:|---:|---:|
 | Uttar Pradesh | PAI 2.0 | 0.07 | [-0.22, 0.36] | 0.004 | 38,277 |
 | Rajasthan | PAI 2.0 | -0.03 | [-0.54, 0.47] | -0.003 | 6,007 |
-| Mumbai (BMC) | Praja 14-item rating index | 0.05 | [-0.08, 0.18] | 0.067 | 681 |
+| Mumbai (BMC) | Praja 14-item rating index | 0.04 | [-0.09, 0.17] | 0.053 | 605 |
 
-The UP confidence interval excludes improvements larger than 0.020 control-group standard
+The exploratory Rajasthan PAI 1.0 estimate is 0.16 points (95% CI -0.32 to 0.64).
+The Mumbai fixed-count permutation test gives p = 0.549 for the pooled comparison.
+In 2012 and 2017 alone, the 14-item estimate is 0.070 control-group standard deviations.
+Comparing within caste categories gives 0.074 (95% CI -0.145 to 0.293) in 371 wards.
+<!-- results:end -->
+
+The UP confidence interval excludes improvements larger than about 0.020 control-group standard
 deviations in the linked, informative-strata sample. Its PAI 1.0 estimate is -0.05 points
 (95% CI: -0.34, 0.24). Restricting PAI 2.0 to exact election-to-LGD links, clustering by
 block, and using fixed-count randomization inference all yield the same near-zero pattern.
@@ -118,21 +125,18 @@ The frozen specification was first estimated on a 48% linked sample drawn from a
 incomplete PAI extract, giving -0.04 points (95% CI: -0.40, 0.31); the
 [design record](docs/design.md) keeps that result beside the re-estimation.
 
-The exploratory Rajasthan PAI 1.0 estimate is 0.25 points (95% CI: -0.26, 0.76). The
-underlying values are generated by the analysis scripts and stored in
+The underlying values are generated by the analysis scripts and stored in
 [`tabs/up_pai_effects.csv`](tabs/up_pai_effects.csv) and
 [`tabs/raj_pai_effects.csv`](tabs/raj_pai_effects.csv).
 
 Mumbai's index is the mean of fourteen within-wave standardized ratings (roads, water,
 schools, sanitation, corruption, and so on), one survey wave per council. The interval in
-control-group standard deviations runs from -0.10 to 0.24, so it neither shows an
-improvement nor rules out the 0.16 to 0.18 that Desai, Karekurve-Ramachandra and Montero
+control-group standard deviations includes the 0.16 to 0.18 that Desai, Karekurve-Ramachandra and Montero
 (2024) report from the same surveys plus a non-public 2019 wave and Praja's own aggregate
-grade. The 18-item index and dropping the one ward whose reservation the two sources
-dispute give the same picture. Item by item, exploratory and unadjusted, residents in
+grade. The 18-item index gives a similar estimate. Item by item, exploratory and unadjusted, residents in
 reserved wards rate schools, law and order, power and water somewhat higher and the
-councillor's personal accessibility no differently. Councillors in reserved seats attend
-ward-committee meetings more (0.18 SD, 95% CI 0.01 to 0.34) and ask fewer questions in
+councillor's personal accessibility about the same. Each of these intervals includes zero. Councillors in reserved seats attend
+ward-committee meetings more (0.18 SD, 95% CI 0.02 to 0.35) and ask fewer questions in
 council (-0.21 SD, -0.38 to -0.04). Values are in
 [`tabs/bmc_praja_effects.csv`](tabs/bmc_praja_effects.csv),
 [`tabs/bmc_praja_items.csv`](tabs/bmc_praja_items.csv) and
@@ -142,7 +146,11 @@ council (-0.21 SD, -0.38 to -0.04). Values are in
 
 The UP and Rajasthan comparisons are not yet causal. Reservation laws establish rotation
 and minimum shares, but they do not by themselves prove random allocation within the
-reconstructed strata. Mumbai's draw is a lottery, so its contrast is causal for the seat.
+reconstructed strata. Mumbai draws women’s seats by lot within caste categories
+([Karekurve-Ramachandra and Lee, note 10](https://www.rochester.edu/college/faculty/alexander_lee/wp-content/uploads/2023/08/gender-performance_CPS-RR.pdf#page=11)).
+The 2007 data lack caste categories. The pooled permutation test is a sensitivity check.
+Within caste categories, seven eligible Scheduled Caste wards in 2012 all had reserved
+seats and thus contribute no comparison.
 
 PAI cannot answer whether women leaders reduce corruption. Its Good Governance theme does
 ask about procurement through GeM, closing the accounts, and Gram Sabha approval of
@@ -150,15 +158,11 @@ beneficiary lists, but as checks that a procedure exists, not as measures of lea
 audit findings, procurement anomalies, or beneficiary fraud. Those outcomes are required for
 a corruption claim.
 
-Linkage restricts the result to the three quarters of UP Gram Panchayats with a reviewed
-LGD code, and to linked Rajasthan GPs. Similar coverage
-by treatment is useful evidence against one selection mechanism, not evidence for the
-missing population.
+Linkage restricts the rural results to linked Gram Panchayats in groups with both types of seat.
 
 Mumbai's outcome is a perception survey of about 100 residents per ward, and one of its
 items, satisfaction with the councillor, is inverted in the 2018 wave and excluded. The
-public data lack the 2019 wave. Three councils give 681 seats, so the interval is wide:
-the design can tell a 0.3 SD effect from zero, not a 0.1 SD one.
+public data lack the 2019 wave. The interval allows both moderate improvements and small declines in ratings.
 
 ## Reproduce the analysis
 
@@ -191,12 +195,12 @@ Run the project checks separately:
 
 ```bash
 make sync
-PAI_DATA_DIR=/path/to/pai/consolidated make data
+PAI_RELEASE_FILE=/path/to/pai_gp.parquet make data
 make check
 ```
 
 `make data` rebuilds the joined data, linkage audits, estimates, tables, and figures.
-`make check` runs the R and Python tests, lint checks, design gates, and manuscript build.
+`make check` runs the R and Python tests, lint checks, design gates, and manuscript build. It also checks the README estimates against the CSVs. To refresh them, run `Rscript scripts/04_readme.R`.
 
 ## Repository guide
 
