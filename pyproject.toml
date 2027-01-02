@@ -2,7 +2,7 @@
 name = "quota-unquote-linkage"
 version = "0.1.0"
 description = "Blinded record-linkage support for the Quota, Unquote analysis"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "pandas>=2.0",
     "pyarrow>=15",
@@ -17,7 +17,7 @@ dev = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "RUF"]
