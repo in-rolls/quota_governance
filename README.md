@@ -165,7 +165,7 @@ the design can tell a 0.3 SD effect from zero, not a 0.1 SD one.
 Requirements:
 
 - R 4.6 or newer
-- Python 3.12 or newer and `uv`
+- Python 3.14 or newer and `uv`
 - XeLaTeX and `latexmk`
 
 ```bash
